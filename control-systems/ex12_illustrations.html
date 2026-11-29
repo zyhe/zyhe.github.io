@@ -84,9 +84,7 @@ ol.req{margin:0;padding-left:20px;font-size:13.5px;color:var(--muted)}
 <nav class="tabs" role="tablist">
   <button role="tab" aria-selected="true" data-tab="t1">1 · Controller elements</button>
   <button role="tab" aria-selected="false" data-tab="t2">2 · Lead compensator</button>
-  <button role="tab" aria-selected="false" data-tab="t3">3 · Lead–lag design</button>
-  <button role="tab" aria-selected="false" data-tab="t4">4 · Internal model control</button>
-</nav>
+  <button role="tab" aria-selected="false" data-tab="t3">3 · Lead–lag design</button></nav>
 
 <!-- ============ TAB 1: ELEMENTS ============ -->
 <section class="panel" id="t1">
@@ -121,20 +119,20 @@ ol.req{margin:0;padding-left:20px;font-size:13.5px;color:var(--muted)}
 <section class="panel" id="t2" hidden>
   <div class="notes">
     <h2>Task 12.1 · Lead compensator</h2>
-    <p class="m">G(s) = <span class="frac"><span>s + 10</span><span>s (s + 1)</span></span>&nbsp; K(s) = k · <span class="frac"><span>1</span><span>(1 + 0.01s)²</span></span> · <span class="frac"><span>1 + s/ω<sub>z</sub></span><span>1 + s/ω<sub>p</sub></span></span></p>
+    <p class="m">G(s) = <span class="frac"><span>s + 10</span><span>s (s + 1)</span></span>&nbsp; K(s) = <span class="frac"><span>1</span><span>(1 + 0.01s)²</span></span> · k <span class="frac"><span>Ts + 1</span><span>αTs + 1</span></span>, α &lt; 1</p>
     <p class="key">Specs: ramp error ≤ 0.02, slope −60 dB/dec above 100 rad/s, <b>PM ≥ 70°</b>, <b>GM ≥ 20 dB</b>. Build the controller step by step and watch the margins.</p>
     <div class="ctl">
       <label for="k2">k = <b id="k2v">5</b> &nbsp;<span class="small">ramp error 1/(10k) = <b id="e2v">0.02</b></span></label>
       <input type="range" id="k2" min="1" max="20" step="0.5" value="5">
       <hr>
       <label class="row"><input type="checkbox" id="filt2" checked>Roll-off filter 1/(1 + 0.01s)²  <span class="what">part iii</span></label>
-      <label class="row"><input type="checkbox" id="lead2" checked>Lead compensator  <span class="what">part iv</span></label>
-      <div id="rz2"><label for="wz2">zero ω<sub>z</sub> = <b id="wz2v">5</b> rad/s</label><input type="range" id="wz2" min="0" max="1.7" step="0.02" value="0.699"></div>
-      <div id="rp2"><label for="wp2">pole ω<sub>p</sub> = <b id="wp2v">20</b> rad/s</label><input type="range" id="wp2" min="0.7" max="2.3" step="0.02" value="1.301"></div>
+      <label class="row"><input type="checkbox" id="lead2" checked>Lead (Ts + 1)/(αTs + 1)  <span class="what">part iv</span></label>
+      <div id="rz2"><label for="T2">T = <b id="T2v">0.2</b> s &nbsp;<span class="small">zero at 1/T = <b id="wz2v">5</b> rad/s</span></label><input type="range" id="T2" min="-1.7" max="0" step="0.001" value="-0.699"></div>
+      <div id="rp2"><label for="al2">α = <b id="al2v">0.25</b> &nbsp;<span class="small">pole at 1/(αT) = <b id="wp2v">20</b> rad/s</span></label><input type="range" id="al2" min="0.05" max="0.99" step="0.01" value="0.25"></div>
     </div>
     <div class="readout" id="read2"></div>
     <p class="key" id="key2"></p>
-    <p class="small">Rule of thumb: put the lead zero a little below the crossover (it lifts the phase there) and the pole above it (it limits the high-frequency gain, which protects the gain margin and keeps noise down).</p>
+    <p class="small">Rule of thumb: put the zero 1/T a little below the crossover (it lifts the phase there) and the pole 1/(αT) above it (it limits the high-frequency gain to k/α, which protects the gain margin and keeps noise down). The phase lead peaks at ω<sub>max</sub> = 1/(√α T) with sin φ<sub>max</sub> = (1 − α)/(1 + α).</p>
   </div>
   <div class="plots">
     <canvas id="c2a" class="tall"></canvas>
@@ -174,34 +172,6 @@ ol.req{margin:0;padding-left:20px;font-size:13.5px;color:var(--muted)}
   </div>
 </section>
 
-<!-- ============ TAB 4: IMC ============ -->
-<section class="panel" id="t4" hidden>
-  <div class="notes">
-    <h2>Task 12.3 · Internal model control gives a PI</h2>
-    <p class="m">G(s) = <span class="frac"><span>a</span><span>bs + 1</span></span>&nbsp; T(s) = <span class="frac"><span>1</span><span>T<sub>f</sub>s + 1</span></span>&nbsp; Q = G<sup>−1</sup>T &nbsp; K = <span class="frac"><span>Q</span><span>1 − ĜQ</span></span></p>
-    <p class="key">With a perfect model, T = GQ and S = 1 − GQ are affine in Q: pick the closed loop you want, then read off K. For this plant K is exactly a <b>PI controller</b> with k = b/(aT<sub>f</sub>) and T<sub>I</sub> = b.</p>
-    <div class="ctl">
-      <label for="a4">plant gain a = <b id="a4v">1</b></label><input type="range" id="a4" min="0.5" max="3" step="0.1" value="1">
-      <label for="b4">plant time constant b = <b id="b4v">1</b> s</label><input type="range" id="b4" min="0.2" max="3" step="0.1" value="1">
-      <label for="tf4">desired T<sub>f</sub> = <b id="tf4v">0.3</b> s</label><input type="range" id="tf4" min="0.05" max="2" step="0.05" value="0.3">
-    </div>
-    <div class="ctl">
-      <label for="ga4">model mismatch: true gain = <b id="ga4v">1</b> × a</label><input type="range" id="ga4" min="0.3" max="3" step="0.05" value="1">
-      <label for="gb4">model mismatch: true time constant = <b id="gb4v">1</b> × b</label><input type="range" id="gb4" min="0.3" max="3" step="0.05" value="1">
-    </div>
-    <div class="readout" id="read4"></div>
-    <p class="key" id="key4"></p>
-    <p class="small">T = 1 is not achievable: a causal controller cannot make the closed loop faster than order 0 for a first-order plant. For a second-order plant the same recipe with T = 1/(T<sub>f</sub>s+1)² gives a PID with a first-order filter 1/(T<sub>f</sub>s/2 + 1).</p>
-  </div>
-  <div class="plots">
-    <canvas id="c4a" class="mid"></canvas>
-    <div class="pair">
-      <canvas id="c4b" class="sq"></canvas>
-      <canvas id="c4c" class="sq"></canvas>
-    </div>
-    <div class="legend"><span style="--c:var(--muted)">designed T: y = 1 − e<sup>−t/T<sub>f</sub></sup></span><span style="--c:var(--out)">y(t) with K on the true plant</span><span style="--c:var(--in)">control input u(t)</span><span style="--c:var(--fg)">closed-loop poles (×), PI zero (○)</span></div>
-  </div>
-</section>
 </div>
 
 <script>
@@ -227,7 +197,6 @@ function roots(c){ // c = [1, a_{n-1}, ..., a_0]; Durand–Kerner
   for(let it=0;it<500;it++){let md=0;const nz=z.map((zi,i)=>{let den=[1,0];z.forEach((zj,j)=>{if(j!==i)den=cmul(den,[zi[0]-zj[0],zi[1]-zj[1]]);});
     const d=cdiv(pe(zi),den);md=Math.max(md,Math.hypot(d[0],d[1]));return [zi[0]-d[0],zi[1]-d[1]];});z=nz;if(md<1e-13)break;}
   return z.map(r=>[r[0],Math.abs(r[1])<1e-7?0:r[1]]);}
-const rootStr=rt=>rt.map(r=>r[1]===0?f2(r[0]):f2(r[0])+(r[1]>0?' + ':' − ')+f2(Math.abs(r[1]))+'i').join(',  ');
 const rhpCount=rt=>rt.filter(r=>r[0]>1e-6).length;
 
 /* ---------- transfer functions in factored form: k · Π(1+s/z) / (s^nI · Π(1+s/p)) ---------- */
@@ -281,13 +250,6 @@ class Chart{
     else{c.beginPath();c.arc(px,py,s*0.6,0,2*PI);c.fill();}
     c.restore();}
   text(x,y,str,o={}){const c=this.ctx;c.save();c.fillStyle=o.color||cssVar('--fg');c.font=o.font||('12px '+cssVar('--mono'));c.textAlign=o.align||'left';c.textBaseline=o.base||'bottom';c.fillText(str,this.X(x)+(o.dx||0),this.Y(y)+(o.dy||0));c.restore();}
-}
-function splane(ch,box,r,items){
-  ch.axes(box,{xmin:r.xmin,xmax:r.xmax,ymin:r.ymin,ymax:r.ymax,xticks:r.xt,yticks:r.yt,xlabel:'Re s',ylabel:'Im s',title:r.title});
-  const c=ch.ctx;c.save();c.globalAlpha=.07;c.fillStyle=cssVar('--ok');c.fillRect(box.x,box.y,Math.max(0,ch.X(0)-box.x),box.h);c.restore();
-  if(r.xmin<0&&r.xmax>0)ch.vline(0,{color:cssVar('--muted')});if(r.ymin<0&&r.ymax>0)ch.hline(0,{color:cssVar('--muted')});
-  for(const it of items){ch.mark(it.re,it.im,{shape:it.kind==='zero'?'o':'x',color:it.color||cssVar('--fg'),alpha:it.faint?.35:1,size:it.size||6,width:it.faint?1.5:2.2});
-    if(it.label)ch.text(it.re,it.im,it.label,{color:it.color||cssVar('--fg'),dx:9,dy:-8,font:'12px '+cssVar('--mono')});}
 }
 const wTicks=(a,b)=>{const r=[];for(let e=Math.ceil(log10(a));e<=log10(b)+1e-9;e++)r.push({v:10**e,l:fmt(10**e)});return r;};
 function pills(el,list){const d=document.createElement('div');d.style.marginTop='6px';d.innerHTML=list.map(p=>'<span class="pill '+p[0]+'">'+p[1]+'</span>').join(' &nbsp;');el.appendChild(d);}
@@ -365,8 +327,8 @@ function drawElem(){
 const c2a=new Chart($('#c2a')),c2b=new Chart($('#c2b'));
 const G1=tf(10,[10],[1],1); // (s+10)/(s(s+1)) = 10(1+s/10)/(s(1+s))
 function drawLead(){
-  const k=+$('#k2').value,filt=$('#filt2').checked,lead=$('#lead2').checked,wz=10**(+$('#wz2').value),wp=10**(+$('#wp2').value);
-  $('#k2v').textContent=fmt(k);$('#e2v').textContent=f3(1/(10*k));$('#wz2v').textContent=fmt(+wz.toPrecision(3));$('#wp2v').textContent=fmt(+wp.toPrecision(3));
+  const k=+$('#k2').value,filt=$('#filt2').checked,lead=$('#lead2').checked,Tl=+(10**(+$('#T2').value)).toPrecision(3),al=+$('#al2').value,wz=1/Tl,wp=1/(al*Tl);
+  $('#k2v').textContent=fmt(k);$('#e2v').textContent=f3(1/(10*k));$('#T2v').textContent=fmt(Tl);$('#al2v').textContent=f2(al);$('#wz2v').textContent=fmt(+wz.toPrecision(3));$('#wp2v').textContent=fmt(+wp.toPrecision(3));
   $('#rz2').hidden=!lead;$('#rp2').hidden=!lead;
   let K=tf(k);if(filt)K=tmul(K,tf(1,[],[100,100]));if(lead)K=tmul(K,tf(1,[wz],[wp]));
   const L=tmul(K,G1);
@@ -375,13 +337,15 @@ function drawLead(){
   const Tend=mg.wc?Math.min(20,Math.max(1.5,25/mg.wc)):10;
   const st=stepPanel(c2b,L,Tend);
   const okE=1/(10*k)<=0.02+1e-9,okS=slope<=-60,okPM=mg.PM!==null&&mg.PM>=70,okGM=mg.GM===null||20*log10(mg.GM)>=20;
-  const txt='K(s) = '+f2(k)+(filt?' / (1 + 0.01s)²':'')+(lead?' · (1 + s/'+fmt(+wz.toPrecision(3))+')/(1 + s/'+fmt(+wp.toPrecision(3))+')':'')
+  const txt='K(s) = '+f2(k)+(filt?' / (1 + 0.01s)²':'')+(lead?' · ('+fmt(Tl)+'s + 1)/('+fmt(+(al*Tl).toPrecision(3))+'s + 1)'
+      +'\nlead: T = '+fmt(Tl)+' s, α = '+f2(al)+' → zero '+fmt(+wz.toPrecision(3))+', pole '+fmt(+wp.toPrecision(3))+' rad/s'
+      +'\nω_max = 1/(√α T) = '+f2(1/(Math.sqrt(al)*Tl))+' rad/s,  φ_max = '+f1(deg(Math.asin((1-al)/(1+al))))+'°':'')
     +'\nramp error = lim s·E(s) = 1/(10k) = '+f3(1/(10*k))
     +'\nslope for ω → ∞: '+slope+' dB/dec\n'+msStr(mg)+'\novershoot of the step response: '+f1(st.overshoot)+' %';
   setRead('#read2',txt,[[okE?'ok':'bad','e_ramp ≤ 0.02'],[okS?'ok':'bad','−60 dB/dec'],[okPM?'ok':'bad','PM ≥ 70°'],[okGM?'ok':'bad','GM ≥ 20 dB'],[st.Z===0&&!st.marg?'ok':'bad',st.Z===0&&!st.marg?'stable':'unstable']]);
   $('#key2').innerHTML=!filt&&!lead?'Part ii: with K = k the ramp error is 1/(10k), so k ≥ 5. The plant already rolls off at only −20 dB/dec, and its phase never reaches −180°: GM = ∞, but PM ≈ 35°.'
     :filt&&!lead?'Part iii: two poles at 100 rad/s bend the slope to −60 dB/dec. They cost a little phase at ω<sub>c</sub> and create a phase crossover, so the GM becomes finite (about 30 dB at k = 5) while PM ≈ 36°.'
-    :'Part iv: the zero at ω<sub>z</sub> lifts the phase before the crossover, the pole at ω<sub>p</sub> caps the extra gain. With zero 5 and pole 20 the solution gets PM ≈ 78°, GM ≈ 21 dB, ω<sub>c</sub> ≈ 15 rad/s. Move the zero and pole and watch the trade-off: a pole too far out eats the gain margin.';
+    :'Part iv: the zero at 1/T lifts the phase before the crossover, the pole at 1/(αT) caps the extra gain. With T = 0.2 s and α = 0.25 (zero 5, pole 20 rad/s) the solution gets PM ≈ 78°, GM ≈ 21 dB, ω<sub>c</sub> ≈ 15 rad/s. Vary T and α and watch the trade-off: a small α pushes the pole far out and eats the gain margin.';
 }
 
 /* ===================== TAB 3: lead–lag (Task 12.2) ===================== */
@@ -410,48 +374,9 @@ function drawLeadLag(){
     :stage===1?'φ<sub>max</sub> = 40° − 9.4° gives α₁ = 0.325, ω<sub>max</sub> = ω<sub>c</sub> fixes T₁ = 0.057 s, and k₁ = 0.57 cancels the lead\'s gain at ω<sub>c</sub>. Price: the ramp error rises to 1/(k k₁) ≈ 0.0175.'
     :'The lag restores the low-frequency gain by α₂ ≥ 1/k₁ = 1.75 while its phase dip stays below ω<sub>c</sub>. Slide T₂ down to 0.03 s and watch the lag\'s phase lag bite into the margin: the corner must be at least a decade below ω<sub>c</sub>.';
 }
-/* ===================== TAB 4: IMC → PI (Task 12.3) ===================== */
-const c4a=new Chart($('#c4a')),c4b=new Chart($('#c4b')),c4c=new Chart($('#c4c'));
-function drawIMC(){
-  const a=+$('#a4').value,b=+$('#b4').value,Tf=+$('#tf4').value,ga=+$('#ga4').value,gb=+$('#gb4').value;
-  $('#a4v').textContent=f1(a);$('#b4v').textContent=f1(b);$('#tf4v').textContent=f2(Tf);$('#ga4v').textContent=f2(ga);$('#gb4v').textContent=f2(gb);
-  const kp=b/(a*Tf),TI=b,ar=a*ga,br=b*gb;
-  // simulate PI on the true plant: states [y, xi], xi = ∫e
-  const T=Math.max(3*Tf,2*br,1.5)*2.5;
-  const sim=rk4((t,x)=>{const e=1-x[0],u=kp*(e+x[1]/TI);return [(-x[0]+ar*u)/br,e];},[0,0],0,T,3000);
-  const ts=sim.t,y=sim.x.map(x=>x[0]),u=sim.x.map(x=>kp*((1-x[0])+x[1]/TI)),yn=ts.map(t=>1-Math.exp(-t/Tf));
-  let ch=c4a;ch.begin();const Lm=58,R=16;let box={x:Lm,y:28,w:ch.w-Lm-R,h:ch.h-28-40};
-  const ymax=Math.max(1.3,Math.max(...y)*1.08);
-  ch.axes(box,{xmin:0,xmax:T,ymin:0,ymax,xticks:range(0,T,T/5).map(v=>({v,l:fmt(+v.toPrecision(2))})),yticks:range(0,ymax,0.5),xlabel:'t in s',title:'Output y(t) for a unit step reference'});
-  ch.hline(1,{color:cssVar('--muted'),dash:[4,4]});
-  ch.line(ts,yn,{color:cssVar('--muted'),width:1.8,dash:[6,4]});ch.line(ts,y,{color:cssVar('--out'),width:2.4});
-  ch.mark(Tf,1-Math.exp(-1),{color:cssVar('--muted'),size:5});ch.text(Tf,1-Math.exp(-1),'T_f: 63 %',{color:cssVar('--muted'),dx:8,dy:10});
-  ch=c4b;ch.begin();box={x:Lm,y:28,w:ch.w-Lm-R,h:ch.h-28-40};
-  const umax=Math.max(...u)*1.1,umin=Math.min(0,Math.min(...u));
-  ch.axes(box,{xmin:0,xmax:T,ymin:umin,ymax:umax,xticks:range(0,T,T/5).map(v=>({v,l:fmt(+v.toPrecision(2))})),yticks:[0,+(1/ar).toPrecision(2),+umax.toPrecision(2)].map(v=>({v,l:f2(v)})),xlabel:'t in s',title:'Control input u(t)'});
-  ch.hline(1/ar,{color:cssVar('--muted'),dash:[4,4]});ch.text(T,1/ar,'u∞ = 1/a',{color:cssVar('--muted'),align:'right',dy:-4});
-  ch.line(ts,u,{color:cssVar('--in'),width:2.2});
-  ch.text(0,u[0],'u(0⁺) = k = '+f2(kp),{color:cssVar('--in'),dx:8,dy:-4});
-  // closed-loop poles: TI br s² + TI(1 + kp ar) s + kp ar = 0
-  const poly=[1,(1+kp*ar)/br,kp*ar/(TI*br)],rt=roots(poly);
-  ch=c4c;ch.begin();box={x:Lm,y:28,w:ch.w-Lm-R,h:ch.h-28-40};
-  const xm=-Math.max(1.5,Math.max(...rt.map(r=>Math.abs(r[0])))*1.4,1/Tf*1.2),ym=Math.max(1,...rt.map(r=>Math.abs(r[1])))*1.3;
-  const xt=range(Math.ceil(xm),0,Math.max(1,Math.round(-xm/4)));
-  splane(ch,box,{xmin:xm,xmax:-xm*0.15,ymin:-ym,ymax:ym,xt,yt:[0],title:'Closed-loop poles of K·G_true/(1 + K·G_true)'},[
-    {re:-1/TI,im:0,kind:'zero',size:8,color:cssVar('--in'),label:'PI zero −1/T_I'},
-    {re:-1/Tf,im:0,kind:'pole',faint:true,label:'−1/T_f'},
-    ...rt.map(r=>({re:r[0],im:r[1],kind:'pole',size:7,color:r[0]<-1e-6?cssVar('--ok'):cssVar('--bad')}))]);
-  const nominal=Math.abs(ga-1)<1e-9&&Math.abs(gb-1)<1e-9;
-  const txt='Q(s) = G⁻¹T = (bs + 1)/(a(T_f s + 1))\nK(s) = Q/(1 − GQ) = k(1 + 1/(T_I s))\n   k = b/(aT_f) = '+f3(kp)+',   T_I = b = '+f2(TI)+' s\n'
-    +(nominal?'true plant = model: y follows T exactly\nclosed-loop poles: −1/T_f = '+f2(-1/Tf)+' and −1/b = '+f2(-1/b)+' (cancelled, hidden)':'true plant: a\' = '+f2(ar)+', b\' = '+f2(br)+'\nclosed-loop poles: '+rootStr(rt))
-    +'\novershoot: '+f1(Math.max(0,(Math.max(...y)-1)*100))+' %';
-  setRead('#read4',txt,[['ok','stable for all a, b, T_f > 0'],[nominal?'ok':'warn',nominal?'response = T(s)':'model mismatch']]);
-  $('#key4').innerHTML=nominal?'The PI zero at −1/b cancels the plant pole, so from r to y only the designed pole −1/T<sub>f</sub> remains. The cancelled pole still exists as a closed-loop pole but is invisible in y. Smaller T<sub>f</sub> means a faster loop and a larger initial control kick u(0⁺) = k.'
-    :'With a wrong model the cancellation fails: both poles move and the response is no longer first order. The loop stays stable for any positive gains here, but gain errors change speed and overshoot. IMC with a filter on Q is how one trades speed for robustness.';
-}
 
 /* ===================== tabs, events, redraw ===================== */
-const DRAW={t1:drawElem,t2:drawLead,t3:drawLeadLag,t4:drawIMC};
+const DRAW={t1:drawElem,t2:drawLead,t3:drawLeadLag};
 let active='t1';
 function redraw(){try{DRAW[active]();}catch(e){console.error(e);}}
 $$('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{
