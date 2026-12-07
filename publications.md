@@ -13,7 +13,7 @@ Please see the Google Scholar [profile](https://scholar.google.com/citations?use
 
 <div style="margin-top: 30px;"></div>
 
-- **Zhiyu He**, Saverio Bolognani, Florian Dörfler, Michael Muehlebach. Decision-Dependent Stochastic Optimization: The Role of Distribution Dynamics. *Journal of Machine Learning Research*, 2026.  [[arxiv]](https://arxiv.org/pdf/2503.07324){:target="_blank"}  [[code]](https://github.com/zyhe/distribution-dynamics-opt){:target="_blank"}
+- **Zhiyu He**, Saverio Bolognani, Florian Dörfler, Michael Muehlebach. Decision-Dependent Stochastic Optimization: The Role of Distribution Dynamics. *Journal of Machine Learning Research*, 2026.  [[pdf]](https://jmlr.org/papers/volume27/25-0514/25-0514.pdf){:target="_blank"} [[arxiv]](https://arxiv.org/pdf/2503.07324){:target="_blank"} [[code]](https://github.com/zyhe/distribution-dynamics-opt){:target="_blank"}
 
 - Michael Muehlebach, **Zhiyu He**, Michael I. Jordan. The Sample Complexity of Online Reinforcement Learning: A Multi-Model Perspective. *International Conference on Learning Representations*, 2026.  [[pdf]](https://openreview.net/pdf?id=xCelVyUVO2){:target="_blank"} [[arxiv]](https://arxiv.org/pdf/2501.15910){:target="_blank"}
 

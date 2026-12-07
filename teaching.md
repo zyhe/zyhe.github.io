@@ -26,7 +26,7 @@ I am fortunate to work with many excellent students and am proud of their achiev
 ### Decision Dependence
 
 - Yuchen Cai (ETH, SA, 2026), *Stochastic Optimization with Network Distribution Dynamics*  
-  <u>Y. Cai</u>, **Z. He**, M. Muehlebach, and F. Dörfler, Stochastic Optimization with Network Distribution Dynamics via Local Jacobian Approximation, 2026.
+  <u>Y. Cai</u>, **Z. He**, M. Muehlebach, and F. Dörfler, Stochastic Optimization with Network Distribution Dynamics via Local Jacobian Approximation, *arXiv:2611.33466 [math.OC]*, 2026. [[arxiv]](https://arxiv.org/pdf/2611.33466){:target="_blank"}  
 
 - Yuchen Cai (ETH, MA, 2026), *Optimization and On-Demand Sampling under Network Distribution Shifts*  
   
@@ -63,7 +63,7 @@ I am fortunate to work with many excellent students and am proud of their achiev
 - Jan Ghadamian (ETH, MA, 2025), *Hierarchical Decision-Making in Layered Urban Mobility Systems*  
   Co-supervised with Mingjia He  
   M. He, **Z. He**, <u>J. Ghadamian</u>, F. Dörfler, E. Frazzoli, and G. Zardini, Hierarchical Strategic Decision-Making in Layered Mobility Systems, *European Control Conference*, 2026. [[pdf]](https://ieeexplore.ieee.org/document/11625578){:target="_blank"} [[arxiv]](https://arxiv.org/pdf/2511.08734){:target="_blank"}  
-  M. He, **Z. He**, <u>J. Ghadamian</u>, F. Dörfler, E. Frazzoli, and G. Zardini, Hierarchical Interactions in Mobility Networks: A Model-Free Feedback Approach, 2026.
+  M. He, **Z. He**, <u>J. Ghadamian</u>, F. Dörfler, E. Frazzoli, and G. Zardini, Hierarchical Interactions in Mobility Networks: A Model-Free Feedback Approach, *arXiv:2611.18313 [eess.SY]*, 2026. [[arxiv]](https://arxiv.org/pdf/2611.18313){:target="_blank"}
 
 - Jiarui Yu (EPFL & Empa, MA, 2025), *Online dynamic pricing for electrical distribution systems*  
   Co-supervised with Dr. Hanmin Cai and Wenbin Wang  
